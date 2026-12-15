@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مُسقِط الشبكة</title>
+<meta name="description" content="لوحة تحكم موحدة لحجب الشبكات وطرد الأجهزة من واي فاي عبر Termux">
+<meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="head">
+  <div>
+    <h1>مُسقِط الشبكة</h1>
+    <div class="sub">كل ميزة بمفتاح مستقل. فعّل ما تريد، والمولّد يبني سكربتًا واحدًا منها</div>
+  </div>
+  <div class="row" style="gap:6px"><span class="lbl" id="armLbl">تسليح الكل</span>
+    <label class="switch"><input type="checkbox" id="armed"><span class="track"></span></label>
+  </div>
+</div>
+
+<div class="sum">
+  <div><span class="lbl">ميزات مفعّلة</span><b id="sOn">0</b></div>
+  <div><span class="lbl">تحتاج مراقبة</span><b id="sMon">0</b></div>
+  <div><span class="lbl">الحالة</span><b id="sState" style="font-size:12px;padding-top:4px">مُعطّل</b></div>
+</div>
+
+<div class="card">
+  <div class="sec-title"><span>الهدف</span><span class="pill" id="tgtPill">غير محدد</span></div>
+  <div class="row">
+    <input id="aBssid" placeholder="BSSID ‎AA:BB:CC:DD:EE:FF" dir="ltr" class="grow" style="text-align:right">
+    <input id="aCh" placeholder="قناة" dir="ltr" style="flex:0 0 66px;text-align:center">
+  </div>
+  <div class="row" style="margin-top:7px">
+    <input id="aGw" placeholder="بوابة" dir="ltr" value="192.168.1.1" style="flex:1 1 110px;text-align:center">
+    <input id="aSsid" placeholder="اسم شبكة (للحاجب الشخصي)" dir="ltr" style="flex:2 1 160px;text-align:right">
+    <button class="btn-p tiny" id="addSsid">إضافة</button>
+  </div>
+  <div class="row" style="margin-top:7px">
+    <label class="row tiny" style="gap:6px;cursor:pointer">
+      <input type="checkbox" id="monOk" style="width:14px;height:14px;padding:0">
+      <span>تأكدت أن وضع المراقبة يعمل</span>
+    </label>
+    <button class="tiny" id="probeBtn">فحص الجاهزية</button>
+  </div>
+  <div id="ssidList" style="margin-top:8px"></div>
+</div>
+
+<div class="card">
+  <div class="sec-title"><span>الميزات</span><span class="tiny muted">اضغط المفتاح للتفعيل أو الإيقاف</span></div>
+  <div id="feats"></div>
+  <div class="warnbox">الميزات التي تحتاج وضع مراقبة قد لا تعمل على واي فاي الهاتف الداخلي. إن فشلت، استخدم محوّل USB عبر OTG أو اعتمد على تجويع DHCP وتسميم ARP وقفل الراوتر.</div>
+</div>
+
+<div class="card">
+  <div class="sec-title"><span>الناتج</span><span class="tiny muted" id="outCount">—</span></div>
+  <div class="tabs" id="outTabs">
+    <button data-o="install" class="act">التثبيت</button>
+    <button data-o="arm">التشغيل</button>
+    <button data-o="stop">الإيقاف</button>
+    <button data-o="boot">بدء تلقائي</button>
+  </div>
+  <pre id="out">—</pre>
+  <div class="row" style="margin-top:8px"><button class="btn-p tiny" id="copyOut">نسخ</button><span id="outMsg" class="copy-msg"></span></div>
+  <div class="note" id="outNote"></div>
+</div>
+
+<div class="card">
+  <div class="sec-title"><span>قفل الراوتر</span><span class="tiny muted" id="chkCount">0 / 5</span></div>
+  <div id="checks"></div>
+</div>
+
+<div class="card">
+  <div class="sec-title"><span>سجل</span><span class="tiny muted" id="logCount">0</span></div>
+  <div class="log" id="log"></div>
+</div>
+
+<div class="row" style="margin-top:10px">
+  <button id="expBtn" class="tiny">تصدير</button>
+  <button id="impBtn" class="tiny">استيراد</button>
+  <input type="file" id="impFile" accept=".json" style="display:none">
+</div>
+<div class="note">الإعدادات على جهازك فقط. المولّد يحترم المفاتيح: ما تُوقفه لا يظهر في أي سكربت.</div>
+
+</div>
+<script src="js/app.js" defer></script>
+</body>
+</html>
